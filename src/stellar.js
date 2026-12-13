@@ -44,6 +44,32 @@ function accountAddress(address) {
   return Address.fromString(address).toScVal();
 }
 
+async function assertFreighterTestnet() {
+  const details = await getNetworkDetails();
+  if (details.error) throw new Error(details.error.message || 'No se pudo consultar la red de Freighter.');
+  if (details.network !== 'TESTNET' || details.networkPassphrase !== PASS) {
+    throw new Error('Cambiá Freighter a Testnet para continuar. No se firmó ni envió nada.');
+  }
+}
+
+export async function validateInvestorVault(investorId, expectedVaultId, wallet) {
+  const rpcServer = server();
+  const account = await rpcServer.getAccount(wallet);
+  const tx = new TransactionBuilder(account, { fee: '1000000', networkPassphrase: PASS })
+    .addOperation(new Contract(investorId).call('vault_id'))
+    .setTimeout(30)
+    .build();
+  const simulation = await rpcServer.simulateTransaction(tx);
+  if (simulation.error || !simulation.result) {
+    throw new Error(`No se pudo verificar el vault configurado: ${simulation.error || 'sin resultado'}.`);
+  }
+  const actualVaultId = Address.fromScVal(simulation.result.retval).toString();
+  if (actualVaultId !== expectedVaultId) {
+    throw new Error('El vault del contrato Investor no coincide con VITE_VAULT_ID. No se habilitó la cuenta.');
+  }
+  return actualVaultId;
+}
+
 async function simulateAndSubmit(wallet, operation) {
   const rpcServer = server();
   const account = await rpcServer.getAccount(wallet);
@@ -57,6 +83,8 @@ async function simulateAndSubmit(wallet, operation) {
     throw new Error(`La simulación falló: ${simulation.error || 'el RPC no devolvió resultado'}. No se envió nada.`);
   }
   const prepared = rpc.assembleTransaction(raw, simulation).build();
+  const txHash = [...prepared.hash()].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  await assertFreighterTestnet();
   const signed = await signTransaction(prepared.toXDR(), { networkPassphrase: PASS, address: wallet });
   if (signed.error) throw new Error(signed.error.message || 'Freighter no pudo firmar. No se envió nada.');
   if (!signed.signedTxXdr || signed.signerAddress !== wallet) {
@@ -67,7 +95,7 @@ async function simulateAndSubmit(wallet, operation) {
   try {
     sent = await rpcServer.sendTransaction(TransactionBuilder.fromXDR(signed.signedTxXdr, PASS));
   } catch (error) {
-    throw new Error(`No se pudo confirmar el envío al RPC; el resultado es incierto. Revisá la red antes de intentar otra vez. ${error.message}`);
+    throw new Error(`No se pudo confirmar el envío al RPC; el resultado es incierto. Revisá la red antes de intentar otra vez. Hash: ${txHash}. ${error.message}`);
   }
   if (sent.status === 'ERROR' || sent.status === 'TRY_AGAIN_LATER' || !sent.hash) {
     throw new Error(`El RPC no aceptó la transacción (${sent.status}). No se reintentó automáticamente.`);

@@ -1,4 +1,4 @@
-import { configuredContracts, connectTestnet, invest, loadPosition } from './stellar.js';
+import { configuredContracts, connectTestnet, invest, loadPosition, validateInvestorVault } from './stellar.js';
 import { formatStroops, parseAmount, progressPercent } from './logic.js';
 import { PositionCache } from './dashboard-state.js';
 import './style.css';
@@ -139,6 +139,7 @@ connectButton.addEventListener('click', async () => {
   announce('Revisando Freighter y Testnet…');
   try {
     const nextWallet = await connectTestnet();
+    await validateInvestorVault(config.investor, config.vault, nextWallet);
     positionCache.selectAccount(nextWallet);
     wallet = nextWallet;
     $('#wallet-label').textContent = `Conectada · ${wallet.slice(0, 6)}…${wallet.slice(-5)}`;
@@ -184,11 +185,15 @@ $('#invest-form').addEventListener('submit', async (event) => {
   setBusy(true);
   try {
     announce('Simulando la operación. Todavía no se envió nada…');
-    await invest(config.investor, wallet, amount);
-    announce('Transacción confirmada. Actualizando tu posición…', 'success');
-    await refreshPosition();
+    const txHash = await invest(config.investor, wallet, amount);
     $('#amount').value = '';
-    announce('Inversión confirmada en Testnet y posición actualizada.', 'success');
+    announce(`Inversión confirmada en Testnet. Hash: ${txHash}. Actualizando posición…`, 'success');
+    try {
+      await refreshPosition();
+      announce(`Inversión confirmada en Testnet. Hash: ${txHash}. Posición actualizada.`, 'success');
+    } catch (error) {
+      announce(`Inversión confirmada en Testnet. Hash: ${txHash}. No se pudo actualizar la posición: ${error.message} Usá “Actualizar posición”.`, 'error');
+    }
   } catch (error) {
     announce(error.message || 'No se pudo completar la operación. Revisá su estado antes de intentar otra vez.', 'error');
   } finally {
