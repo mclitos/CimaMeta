@@ -1,0 +1,16 @@
+[package]
+name = "cima-meta-investor"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = "=28.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "=28.0.0", features = ["testutils"] }
+cima-meta-vault = { path = "../vault" }

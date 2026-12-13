@@ -1,0 +1,15 @@
+[workspace]
+members = ["vault", "investor"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.84"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+strip = "symbols"
+panic = "abort"
+codegen-units = 1
+lto = true
