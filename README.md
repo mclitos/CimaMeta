@@ -2,7 +2,9 @@
 
 Demo de ahorro para una meta personal sobre Stellar Testnet. Vault guarda XLM, emite shares y calcula su valor; Investor permite invertir y consultar la posición. `accrue` simula rendimiento con una transferencia del administrador: no genera intereses reales.
 
-> Las direcciones de Vault e Investor y el video están pendientes. No uses Mainnet ni fondos reales.
+> Demo en Stellar Testnet. No uses Mainnet ni fondos reales.
+
+La [inversión de 100 XLM](https://stellar.expert/explorer/testnet/tx/0bb31b07db4332115b05134c44832f8e7d976a66c81cc281141f4540b105422d) emitió 100 shares. Tras el [aporte del administrador de 5 XLM](https://stellar.expert/explorer/testnet/tx/5f706cf18c3ea9310f53fa6c540b1411be31c2f914fccc55f15fc2272ea11c94), `position` devolvió `["1000000000","10500000","1050000000"]`: 100 shares × 1,05 = **105 XLM**. Se firmó con Stellar CLI. Otra cuenta de Freighter verá su propia posición, no la de esta demo.
 
 ## Inicio rápido
 
@@ -18,14 +20,14 @@ Para compilar el frontend: `npm run build`. Vite imprime la URL local en la term
 
 | Herramienta / paquete | Versión comprobada |
 |---|---|
-| Node.js | 24.14.0 (recomendado; Vite 8 usa `node:module` `registerHooks`) |
+| Node.js | 24.14.0 (recomendado; las pruebas usan `node:module` `registerHooks`) |
 | Vite | 8.4.2 |
 | `@stellar/stellar-sdk` | 17.5.0 |
 | `@stellar/freighter-api` | 6.0.1 |
 | Rust observado al compilar | `rustc 1.100.0` |
 | `soroban-sdk` | 28.0.0 |
 
-La versión 1.84 del workspace es un `rust-version` declarado, no una afirmación de que baste para compilar Soroban SDK 28. Stellar CLI y Freighter no tienen versión fijada en los manifiestos.
+El workspace declara Rust 1.91 como mínimo para Soroban SDK 28. Stellar CLI y Freighter no tienen versión fijada en los manifiestos.
 
 ## Contratos y unidades
 
@@ -49,16 +51,16 @@ ID nativo Testnet: `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`.
 | Contrato | Red | Dirección |
 |---|---|---|
 | SAC de XLM nativo | Testnet | `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC` |
-| Vault | Testnet | **Pendiente de despliegue** |
-| Investor | Testnet | **Pendiente de despliegue** |
+| Vault | Testnet | `CAJNLP23XDMUF3TXFHU2SX6O432PSTRBPMNAAXF464OWPIDRBFZVWLQ6` |
+| Investor | Testnet | `CAZIZ3ALES7JJMSB6BVJZYHTNIS5DI5X72MVEIABEK3YMOGRVFN7WUVW` |
 
 Usá solo un alias de cuenta público ya existente y con fondos de Testnet; no generes identidades ni compartas claves o frases semilla. Para desplegar Vault, el admin del constructor debe ser la cuenta que autoriza `accrue` y aporta el rendimiento simulado.
 
-En `CimaMeta/.env`, configurá ambos IDs una vez desplegados:
+Para usar el despliegue de la demo, agregá estos IDs públicos a `CimaMeta/.env` y reiniciá Vite:
 
 ```dotenv
-VITE_INVESTOR_ID=<ID_DE_INVESTOR_TESTNET>
-VITE_VAULT_ID=<ID_DE_VAULT_TESTNET>
+VITE_INVESTOR_ID=CAZIZ3ALES7JJMSB6BVJZYHTNIS5DI5X72MVEIABEK3YMOGRVFN7WUVW
+VITE_VAULT_ID=CAJNLP23XDMUF3TXFHU2SX6O432PSTRBPMNAAXF464OWPIDRBFZVWLQ6
 ```
 
 La app requiere los dos IDs y valida su formato. Investor debe apuntar al mismo Vault que `VITE_VAULT_ID`; comprobalo con `Investor.vault_id()`. En Freighter seleccioná Testnet. La app simula las operaciones antes de solicitar firma; invertir solo se envía tras la aprobación. Después de `accrue`, actualizá la posición manualmente.
@@ -121,13 +123,8 @@ El APY de **5%** es un supuesto hipotético compuesto anual, no rendimiento obse
 
 ## Video de 60 segundos
 
-Guion sugerido; video pendiente:
+[Ver la demo de Cima Meta](./cima-meta-testnet.mp4) · MP4 sin audio. Reproduce los comandos abreviados, hashes públicos y resultados de la ejecución en Testnet. No es una captura en vivo de Freighter.
 
-| Tiempo | Escena |
-|---|---|
-| 0–10 s | Presentar la meta y Cima Meta. |
-| 10–20 s | Conectar Freighter en Testnet y mostrar posición inicial. |
-| 20–32 s | Invertir 100 XLM y aprobar; mostrar 100 shares a precio 1,00. |
-| 32–42 s | Admin ejecuta `accrue` por 5 XLM; aclarar que es simulado. |
-| 42–52 s | Actualizar: precio 1,05 y valor 105 XLM. |
-| 52–60 s | Aclarar APY hipotético y que Testnet no usa fondos reales. |
+- 0–24 s: contratos e inversión de 100 XLM.
+- 24–48 s: posición inicial y aporte simulado con `accrue`.
+- 48–60 s: las mismas 100 shares valen 105 XLM.
