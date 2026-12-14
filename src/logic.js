@@ -32,3 +32,7 @@ export function progressPercent(value, target) {
   if (amount >= goal) return 100;
   return Number(amount * 1000n / goal) / 10;
 }
+
+export function formatPercent(percent) {
+  return `${String(percent).replace('.', ',')}%`;
+}

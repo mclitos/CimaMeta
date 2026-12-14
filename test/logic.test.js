@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatStroops, parseAmount, positionValue, progressPercent } from '../src/logic.js';
+import { formatPercent, formatStroops, parseAmount, positionValue, progressPercent } from '../src/logic.js';
 
 test('parseAmount converts user XLM to seven-decimal stroops without rounding', () => {
   assert.equal(parseAmount('100'), 1_000_000_000n);
@@ -9,6 +9,11 @@ test('parseAmount converts user XLM to seven-decimal stroops without rounding', 
   assert.throws(() => parseAmount('-1'), /mayor que cero/);
   assert.throws(() => parseAmount('-0,0000001'), /mayor que cero/);
   assert.throws(() => parseAmount('1e2'), /Formato inválido/);
+});
+
+test('percent labels use a Spanish decimal comma like the Refugio artboard', () => {
+  assert.equal(formatPercent(progressPercent(105_0000000n, 200_0000000n)), '52,5%');
+  assert.equal(formatPercent(progressPercent(250_0000000n, 200_0000000n)), '100%');
 });
 
 test('formatStroops keeps exact seven-decimal values readable', () => {

@@ -169,7 +169,7 @@ test('goal progress and confirmed investment with failed refresh', async () => {
       if (!nodes.has(key)) {
         nodes.set(key, {
           value: '',
-          style: {},
+          style: { setProperty() {} },
           setAttribute() {},
           addEventListener(type, fn) { this[type] = fn; },
         });
@@ -206,7 +206,7 @@ test('goal progress and confirmed investment with failed refresh', async () => {
   $('#goal-name').value = 'Viaje';
   $('#goal-target').value = '200';
   $('#goal-form').submit(event);
-  assert.equal($('#goal-percent').textContent, '52.5%');
+  assert.equal($('#goal-percent').textContent, '52,5%');
   const before = JSON.stringify([...store]);
   $('#goal-target').value = '0';
   $('#goal-form').submit(event);
