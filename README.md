@@ -1,5 +1,9 @@
 # Cima Meta
 
+[![Probar Cima Meta](https://img.shields.io/badge/Probar_Cima_Meta-183b34?style=for-the-badge)](https://mclitos.github.io/CimaMeta/)
+
+Abrí la demo con Freighter en **Testnet**. Cada cambio en `main` ejecuta las pruebas y, si pasan, GitHub Actions publica `dist/` en Pages con los IDs públicos de `env.example`. No despliega contratos ni firma transacciones.
+
 Demo de ahorro para una meta personal sobre Stellar Testnet. Vault guarda XLM, emite shares y calcula su valor; Investor permite invertir y consultar la posición. `accrue` simula rendimiento con una transferencia del administrador: no genera intereses reales.
 
 > Demo en Stellar Testnet. No uses Mainnet ni fondos reales.
