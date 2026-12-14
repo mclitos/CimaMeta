@@ -1,3 +1,5 @@
+# Only the CimaMeta subtree is pushed to mclitos/CimaMeta: this file is
+# .github/workflows/pages.yml on main; package.json and dist/ are root-relative.
 name: Deploy Cima Meta to GitHub Pages
 
 on:

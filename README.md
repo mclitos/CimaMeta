@@ -14,6 +14,17 @@ Demo de ahorro para una meta personal sobre Stellar Testnet. Vault guarda XLM, e
 
 La [inversión de 100 XLM](https://stellar.expert/explorer/testnet/tx/0bb31b07db4332115b05134c44832f8e7d976a66c81cc281141f4540b105422d) emitió 100 shares. Tras el [aporte del administrador de 5 XLM](https://stellar.expert/explorer/testnet/tx/5f706cf18c3ea9310f53fa6c540b1411be31c2f914fccc55f15fc2272ea11c94), `position` devolvió `["1000000000","10500000","1050000000"]`: 100 shares × 1,05 = **105 XLM**. Se firmó con Stellar CLI. Otra cuenta de Freighter verá su propia posición, no la de esta demo.
 
+## Publicación desde el repositorio de trabajo
+
+El repositorio público es **solo** el subárbol `CimaMeta/`. Desde el repositorio padre, publicá así para que GitHub encuentre el workflow en la raíz de `mclitos/CimaMeta`, no en una subcarpeta:
+
+```sh
+release=$(git subtree split --prefix=CimaMeta) &&
+git cat-file -e "$release:.github/workflows/pages.yml" &&
+git cat-file -e "$release:package.json" &&
+git push git@github.com:mclitos/CimaMeta.git "$release:refs/heads/main"
+```
+
 ## Inicio rápido
 
 Desde `CimaMeta/`:
