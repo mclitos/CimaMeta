@@ -136,23 +136,3 @@ La misma explicación está dentro de la app, en la sección [Cómo funciona](#c
 Conectá Freighter en Testnet para ver shares, precio y valor. La pantalla Refugio muestra la meta, su avance y una planta ilustrada; nombre y monto de la meta se guardan localmente por cuenta. **Ver cuánto me acerca** simula un aporte contra la última posición consultada y la meta guardada: no conecta Freighter, no firma ni modifica la posición. Invertir es una acción separada que muestra la solicitud de firma; luego de confirmarse, la posición se vuelve a consultar. El administrador ejecuta `accrue` por CLI y el usuario pulsa **Actualizar posición**. La interfaz no incluye botones para accrue ni retiro.
 
 El APY de **5%** es un supuesto hipotético compuesto anual, no rendimiento observado, pronóstico ni garantía. `accrue` transfiere una cantidad decidida por el admin y no calcula APY. Testnet no tiene valor real, pero consume saldo de prueba y fees. Una configuración de contratos incorrecta, saldo insuficiente, autorización ausente o redondeo de enteros puede hacer fallar una operación o cambiar el resultado.
-
-## Video de 60 segundos
-
-[Ver la demo de Cima Meta](./cima-meta-testnet.mp4) · MP4 sin audio. Reproduce los comandos abreviados, hashes públicos y resultados de la ejecución en Testnet. No es una captura en vivo de Freighter.
-
-GitHub no reproduce MP4 dentro del archivo: pulsá **Download raw file**, o abrí el [archivo directo](https://raw.githubusercontent.com/mclitos/CimaMeta/main/cima-meta-testnet.mp4). El GIF [CimaMeta-demo.gif](./CimaMeta-demo.gif) muestra una escena de cada tramo.
-
-- 0–24 s: contratos e inversión de 100 XLM.
-- 24–48 s: posición inicial y aporte simulado con `accrue`.
-- 48–60 s: las mismas 100 shares valen 105 XLM.
-
-### Regenerar el video
-
-`tools/render-demo.py` dibuja el MP4 a partir de cinco archivos de texto con los comandos, hashes y resultados reales. Necesita Python 3 con Pillow y `ffmpeg`:
-
-```sh
-python3 tools/render-demo.py <directorio-con-evidencia> cima-meta-testnet.mp4
-```
-
-El directorio de evidencia debe contener `deploy.txt`, `invest.txt`, `position-before.txt`, `accrue.txt` y `position-after.txt`; el guion solo dibuja ese texto y nunca ejecuta transacciones ni accede a la red.
