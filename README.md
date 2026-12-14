@@ -4,6 +4,10 @@ Demo de ahorro para una meta personal sobre Stellar Testnet. Vault guarda XLM, e
 
 > Demo en Stellar Testnet. No uses Mainnet ni fondos reales.
 
+[![Vista previa de la demo: cinco escenas con la inversión de 100 XLM y el aporte simulado](./CimaMeta-demo.gif)](./cima-meta-testnet.mp4)
+
+▶ **[Ver el video completo (MP4, 60 s)](./cima-meta-testnet.mp4)** · GitHub muestra el MP4 como archivo: usá **Download raw file** para reproducirlo, o abrí [el archivo directo](https://raw.githubusercontent.com/mclitos/CimaMeta/main/cima-meta-testnet.mp4). La imagen de arriba es un resumen animado de las cinco escenas.
+
 La [inversión de 100 XLM](https://stellar.expert/explorer/testnet/tx/0bb31b07db4332115b05134c44832f8e7d976a66c81cc281141f4540b105422d) emitió 100 shares. Tras el [aporte del administrador de 5 XLM](https://stellar.expert/explorer/testnet/tx/5f706cf18c3ea9310f53fa6c540b1411be31c2f914fccc55f15fc2272ea11c94), `position` devolvió `["1000000000","10500000","1050000000"]`: 100 shares × 1,05 = **105 XLM**. Se firmó con Stellar CLI. Otra cuenta de Freighter verá su propia posición, no la de esta demo.
 
 ## Inicio rápido
@@ -136,6 +140,8 @@ El APY de **5%** es un supuesto hipotético compuesto anual, no rendimiento obse
 ## Video de 60 segundos
 
 [Ver la demo de Cima Meta](./cima-meta-testnet.mp4) · MP4 sin audio. Reproduce los comandos abreviados, hashes públicos y resultados de la ejecución en Testnet. No es una captura en vivo de Freighter.
+
+GitHub no reproduce MP4 dentro del archivo: pulsá **Download raw file**, o abrí el [archivo directo](https://raw.githubusercontent.com/mclitos/CimaMeta/main/cima-meta-testnet.mp4). El GIF [CimaMeta-demo.gif](./CimaMeta-demo.gif) muestra una escena de cada tramo.
 
 - 0–24 s: contratos e inversión de 100 XLM.
 - 24–48 s: posición inicial y aporte simulado con `accrue`.
