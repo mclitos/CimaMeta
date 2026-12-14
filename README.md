@@ -56,7 +56,7 @@ ID nativo Testnet: `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`.
 
 Usá solo un alias de cuenta público ya existente y con fondos de Testnet; no generes identidades ni compartas claves o frases semilla. Para desplegar Vault, el admin del constructor debe ser la cuenta que autoriza `accrue` y aporta el rendimiento simulado.
 
-Para usar el despliegue de la demo, agregá estos IDs públicos a `CimaMeta/.env` y reiniciá Vite:
+Para usar el despliegue de la demo, copiá la plantilla `env.example` como `.env`, reiniciá Vite y dejá estos IDs públicos:
 
 ```dotenv
 VITE_INVESTOR_ID=CAZIZ3ALES7JJMSB6BVJZYHTNIS5DI5X72MVEIABEK3YMOGRVFN7WUVW
@@ -115,9 +115,21 @@ Retirá las 100 shares desde Vault (redime 105 XLM en el escenario descrito):
 stellar contract invoke --id <ID_VAULT> --source <ALIAS_INVERSOR_EXISTENTE> --network testnet -- withdraw --user <CLAVE_PUBLICA_INVERSOR> --shares 1000000000
 ```
 
+## Cómo se usa la app
+
+La interfaz es la pantalla **Refugio**: fondo de bosque oscuro, una planta ilustrada que se mece con el avance y una brisa de fondo.
+
+1. **Definí tu meta.** Pulsá **Editar mi meta**, escribí el nombre y el monto objetivo en XLM. Se guarda en tu navegador por cuenta y se recupera al recargar.
+2. **Conectá Freighter en Testnet.** La app verifica la red y que `Investor.vault_id()` coincida con `VITE_VAULT_ID` antes de habilitar la inversión.
+3. **Invertí XLM de prueba.** La app simula, te pide firma y solo envía con tu aprobación.
+4. **Simulá un aporte.** **Ver cuánto me acerca** compara un monto contra tu posición y tu meta. No conecta Freighter, no firma y no mueve fondos.
+5. **Leé el avance.** El anillo muestra el porcentaje sobre fondo oscuro; después de `accrue`, pulsá **Actualizar posición**.
+
+La misma explicación está dentro de la app, en la sección [Cómo funciona](#como-funciona).
+
 ## Interfaz, APY y riesgos
 
-Conectá Freighter en Testnet para ver shares, precio y valor. Invertir muestra la solicitud de firma; luego de confirmarse, la posición se vuelve a consultar. El administrador ejecuta `accrue` por CLI y el usuario pulsa **Actualizar posición**. La interfaz no incluye botones para accrue ni retiro. Nombre y monto de la meta se guardan localmente por cuenta.
+Conectá Freighter en Testnet para ver shares, precio y valor. La pantalla Refugio muestra la meta, su avance y una planta ilustrada; nombre y monto de la meta se guardan localmente por cuenta. **Ver cuánto me acerca** simula un aporte contra la última posición consultada y la meta guardada: no conecta Freighter, no firma ni modifica la posición. Invertir es una acción separada que muestra la solicitud de firma; luego de confirmarse, la posición se vuelve a consultar. El administrador ejecuta `accrue` por CLI y el usuario pulsa **Actualizar posición**. La interfaz no incluye botones para accrue ni retiro.
 
 El APY de **5%** es un supuesto hipotético compuesto anual, no rendimiento observado, pronóstico ni garantía. `accrue` transfiere una cantidad decidida por el admin y no calcula APY. Testnet no tiene valor real, pero consume saldo de prueba y fees. Una configuración de contratos incorrecta, saldo insuficiente, autorización ausente o redondeo de enteros puede hacer fallar una operación o cambiar el resultado.
 
@@ -128,3 +140,13 @@ El APY de **5%** es un supuesto hipotético compuesto anual, no rendimiento obse
 - 0–24 s: contratos e inversión de 100 XLM.
 - 24–48 s: posición inicial y aporte simulado con `accrue`.
 - 48–60 s: las mismas 100 shares valen 105 XLM.
+
+### Regenerar el video
+
+`tools/render-demo.py` dibuja el MP4 a partir de cinco archivos de texto con los comandos, hashes y resultados reales. Necesita Python 3 con Pillow y `ffmpeg`:
+
+```sh
+python3 tools/render-demo.py <directorio-con-evidencia> cima-meta-testnet.mp4
+```
+
+El directorio de evidencia debe contener `deploy.txt`, `invest.txt`, `position-before.txt`, `accrue.txt` y `position-after.txt`; el guion solo dibuja ese texto y nunca ejecuta transacciones ni accede a la red.
